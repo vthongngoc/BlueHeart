@@ -1,0 +1,72 @@
+==========================================================
+        BLUE HEART — HIỆU ỨNG TRÁI TIM HẠT XANH 3D
+      Nhạc nền: อะ-รัก-อะ-รัก (A-Rak-A-Rak) — Perth & Santa
+==========================================================
+
+1. CẤU TRÚC THƯ MỤC
+-------------------
+BlueHeart/
+├── assets/
+│   └── photos/
+│       └── 1.png          (Ảnh mặc định cho khung kỷ niệm ẩn)
+├── HUONG_DAN.txt          (Tệp hướng dẫn này)
+├── index.html             (Trang chính)
+├── script.js              (Hiệu ứng 3D, hạt, sóng & phát nhạc)
+└── style.css              (Giao diện nền đen, thanh điều khiển & khung nhạc)
+
+Lưu ý: Do vấn đề bản quyền, thư mục nén không kèm sẵn tệp MP3 của bài
+"อะ-รัก-อะ-รัก (A-Rak-A-Rak)" (OST รักครูเท่าโลกเลย Love you teacher —
+Perth Tanapon & Santa Pongsapak, GMMTV RECORDS).
+
+
+2. 3 CÁCH PHÁT BÀI "A-RAK-A-RAK"
+--------------------------------
+Cách 1 — Chép file MP3 vào thư mục (khuyên dùng, chạy mượt cả offline):
+  - Đặt file MP3 của bài A-Rak-A-Rak vào: BlueHeart/assets/a-rak-a-rak.mp3
+    (nằm cạnh thư mục photos/, KHÔNG bỏ vào bên trong photos/).
+  - Mở index.html, bấm biểu tượng loa (hoặc phím M) là nhạc phát lặp liên tục,
+    không hiện khung YouTube che góc màn hình.
+
+Cách 2 — Phát MV chính thức từ YouTube (không cần tải MP3):
+  - Khi đưa thư mục lên GitHub Pages (hoặc mở bằng Live Server http://localhost),
+    bạn chỉ cần bấm biểu tượng loa (hoặc phím M).
+  - Trình phát mini góc dưới bên trái sẽ tự mở MV chính thức trên GMMTV RECORDS:
+    https://www.youtube.com/watch?v=-OwlECihP68
+  - Lưu ý: nếu mở trực tiếp index.html bằng file:// mà chưa có file MP3,
+    YouTube thường chặn phát nhúng (lỗi 153); khi đó khung nhạc sẽ hiện nút
+    "Chọn file MP3" và "Mở MV YouTube".
+
+Cách 3 — Chọn nhạc trực tiếp từ máy tính/điện thoại:
+  - Bấm biểu tượng nốt nhạc trên thanh công cụ góc dưới phải (hoặc nút
+    "Chọn nhạc từ máy" trong khung nhạc) rồi chọn bất kỳ file .mp3/.m4a/.wav nào.
+  - Không cần đổi tên file hay sửa code; bài hát sẽ phát lặp lại ngay.
+
+
+3. PHÍM TẮT & TƯƠNG TÁC
+-----------------------
+- Nhấn/chạm vào trái tim (hoặc phím Space): Tạo sóng năng lượng xanh & dải xoáy.
+- Kéo chuột / vuốt tay: Xoay trái tim 3D.
+- Phím R: Đưa góc xoay về mặc định.
+- Phím L: Bật / tắt tự động lặp chu kỳ 13 giây.
+- Phím M: Bật / tắt nhạc A-Rak-A-Rak.
+- Phím P: Mở / đóng khung ảnh kỷ niệm (assets/photos/1.png).
+- Phím Esc: Đóng khung ảnh hoặc khung phát nhạc.
+
+
+4. TÙY CHỈNH TRONG script.js
+----------------------------
+Mở script.js, chỉnh trong đối tượng CONFIG ở đầu tệp:
+- songTitle / songArtist: Tên bài hát và nghệ sĩ hiển thị trong khung nhạc.
+- musicFile: Đường dẫn file MP3 mặc định (hiện là "assets/a-rak-a-rak.mp3").
+- youtubeVideoId / youtubeUrl: Mã video và link YouTube dự phòng
+  (hiện là "-OwlECihP68" — MV chính thức อะ-รัก-อะ-รัก trên GMMTV RECORDS).
+- blueShades: 10 mã màu hex của trái tim.
+- photos: Thêm nhiều ảnh trong assets/photos/ (2.png, 3.png...) rồi khai báo thêm.
+
+
+5. ĐƯA LÊN GITHUB PAGES
+-----------------------
+- Tải toàn bộ các tệp BÊN TRONG BlueHeart/ lên nhánh main của repo GitHub
+  (đảm bảo index.html nằm ngay thư mục gốc của repo; nếu có file nhạc thì
+  nằm tại assets/a-rak-a-rak.mp3 và đúng chữ hoa/thường).
+- Vào Settings -> Pages -> Deploy from a branch -> main / (root) -> Save.

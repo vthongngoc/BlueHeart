@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Blue Heart — Trái Tim Hạt 3D</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage" aria-label="Hiệu ứng trái tim hạt xanh 3D">
+    <canvas id="sceneCanvas"></canvas>
+
+    <p class="hint" id="hint">Nhấn vào trái tim để tạo sóng năng lượng · Kéo để xoay 3D · Nhấn loa để bật A-Rak-A-Rak</p>
+
+    <input type="file" id="musicFileInput" accept="audio/*" hidden />
+
+    <aside class="music-panel" id="musicPanel" aria-hidden="true" aria-label="Trình phát nhạc A-Rak-A-Rak">
+      <div class="music-header">
+        <div class="music-meta">
+          <p class="music-title" id="musicTitle">อะ-รัก-อะ-รัก (A-Rak-A-Rak)</p>
+          <p class="music-artist" id="musicArtist">Perth &amp; Santa · Love You Teacher OST</p>
+        </div>
+        <button type="button" class="music-close" id="musicClose" aria-label="Đóng trình phát nhạc">&times;</button>
+      </div>
+
+      <div class="music-body">
+        <div class="yt-wrap" id="ytWrap" hidden>
+          <iframe
+            id="ytFrame"
+            title="A-Rak-A-Rak — Perth Tanapon, Santa Pongsapak"
+            src="about:blank"
+            frameborder="0"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="music-notice" id="localNotice" hidden>
+          <p class="notice-text">
+            Khi mở file trực tiếp (<code>file://</code>), YouTube thường chặn phát nhúng (lỗi 153). Bạn hãy chép file
+            <code>a-rak-a-rak.mp3</code> vào <code>assets/</code>, chọn file nhạc từ máy, hoặc mở web qua GitHub Pages để phát MV chính thức.
+          </p>
+          <div class="notice-actions">
+            <button type="button" class="music-action-btn primary" id="btnPickFromNotice">Chọn file MP3</button>
+            <a
+              class="music-action-btn"
+              id="linkYtNotice"
+              href="https://www.youtube.com/watch?v=-OwlECihP68"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Mở MV YouTube</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="music-footer">
+        <button type="button" class="music-mini-link" id="btnPickFromPanel">Chọn nhạc từ máy</button>
+        <a
+          class="music-mini-link"
+          id="linkYtFooter"
+          href="https://www.youtube.com/watch?v=-OwlECihP68"
+          target="_blank"
+          rel="noopener noreferrer"
+        >YouTube MV &#8599;</a>
+      </div>
+    </aside>
+
+    <nav class="toolbar" id="toolbar" aria-label="Điều khiển hiệu ứng">
+      <button type="button" class="tool-btn" id="btnBurst" title="Tạo sóng năng lượng (Space)" aria-label="Tạo sóng năng lượng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+      <button type="button" class="tool-btn active" id="btnLoop" title="Tự động lặp hiệu ứng (L)" aria-label="Bật tắt tự động lặp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 2l4 4-4 4"/>
+          <path d="M3 11v-1a4 4 0 0 1 4-4h14"/>
+          <path d="M7 22l-4-4 4-4"/>
+          <path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+        </svg>
+      </button>
+      <button type="button" class="tool-btn" id="btnSound" title="Bật/tắt A-Rak-A-Rak (M)" aria-label="Bật tắt nhạc A-Rak-A-Rak">
+        <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+        <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+      </button>
+      <button type="button" class="tool-btn" id="btnPickMusic" title="Chọn file nhạc MP3 từ máy" aria-label="Chọn file nhạc từ máy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"/>
+          <circle cx="6" cy="18" r="3"/>
+          <circle cx="18" cy="16" r="3"/>
+        </svg>
+      </button>
+      <button type="button" class="tool-btn" id="btnPhoto" title="Xem khung ảnh (P)" aria-label="Mở khung ảnh">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+      </button>
+    </nav>
+
+    <section class="photo-modal" id="photoModal" aria-hidden="true">
+      <div class="photo-backdrop" id="photoBackdrop"></div>
+      <div class="photo-card" role="dialog" aria-modal="true" aria-labelledby="photoCaption">
+        <button type="button" class="photo-close" id="photoClose" aria-label="Đóng khung ảnh">&times;</button>
+        <div class="photo-frame">
+          <img id="photoImg" src="assets/photos/1.png" alt="Kỷ niệm Blue Heart" />
+        </div>
+        <div class="photo-footer">
+          <button type="button" class="photo-nav" id="photoPrev" aria-label="Ảnh trước">&#8249;</button>
+          <p id="photoCaption" class="photo-caption">Blue Heart · 01</p>
+          <button type="button" class="photo-nav" id="photoNext" aria-label="Ảnh sau">&#8250;</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
